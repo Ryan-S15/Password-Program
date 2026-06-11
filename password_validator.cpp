@@ -42,22 +42,20 @@ void printRequirements() {
 }
 
 int main() {
-    const int MAX_ATTEMPTS = 3;
+    const int MAX_CONFIRMATION_ATTEMPTS = 3;
     string password;
-    int attempts = 0;
     
     cout << "=== Password Validator ===\n";
     printRequirements();
     
-    while (attempts < MAX_ATTEMPTS) {
-        attempts++;
-        cout << "Attempt " << attempts << " of " << MAX_ATTEMPTS << "\n";
+    // Unlimited attempts to create a valid password
+    while (true) {
         cout << "Enter your password: ";
         getline(cin, password);
         
         if (isValidPassword(password)) {
-            cout << "\n✓ Password accepted! You have successfully set your password.\n";
-            return 0;
+            cout << "\n✓ Password is valid!\n";
+            break;
         } else {
             cout << "✗ Invalid password. ";
             
@@ -75,13 +73,33 @@ int main() {
                     cout << "Missing at least one lowercase letter.\n";
                 }
             }
+            cout << "\n";
+        }
+    }
+    
+    // Confirmation phase: 3 attempts to retype the password correctly
+    cout << "\nPlease retype your password to confirm:\n";
+    int confirmAttempts = 0;
+    
+    while (confirmAttempts < MAX_CONFIRMATION_ATTEMPTS) {
+        confirmAttempts++;
+        cout << "Attempt " << confirmAttempts << " of " << MAX_CONFIRMATION_ATTEMPTS << "\n";
+        cout << "Confirm your password: ";
+        string confirmPassword;
+        getline(cin, confirmPassword);
+        
+        if (confirmPassword == password) {
+            cout << "\n✓ Password confirmed! You have successfully set your password.\n";
+            return 0;
+        } else {
+            cout << "✗ Passwords do not match.\n";
             
-            if (attempts < MAX_ATTEMPTS) {
+            if (confirmAttempts < MAX_CONFIRMATION_ATTEMPTS) {
                 cout << "\n";
             }
         }
     }
     
-    cout << "\n✗ Maximum attempts exceeded. Access denied.\n";
+    cout << "\n✗ Maximum confirmation attempts exceeded. Access denied.\n";
     return 1;
 }
