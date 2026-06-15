@@ -54,10 +54,10 @@ int main() {
         getline(cin, password);
         
         if (isValidPassword(password)) {
-            cout << "\n✓ Password is valid!\n";
+            cout << "\n Password is valid!\n";
             break;
         } else {
-            cout << "✗ Invalid password. ";
+            cout << " Invalid password. ";
             
             // Provide specific feedback
             if (password.length() < 8 || password.length() > 20) {
@@ -89,10 +89,10 @@ int main() {
         getline(cin, confirmPassword);
         
         if (confirmPassword == password) {
-            cout << "\n✓ Password confirmed! You have successfully set your password.\n";
+            cout << "\n Password confirmed! You have successfully set your password.\n";
             return 0;
         } else {
-            cout << "✗ Passwords do not match.\n";
+            cout << " Passwords do not match.\n";
             
             if (confirmAttempts < MAX_CONFIRMATION_ATTEMPTS) {
                 cout << "\n";
@@ -100,6 +100,6 @@ int main() {
         }
     }
     
-    cout << "\n✗ Maximum confirmation attempts exceeded. Access denied.\n";
+    cout << "\n Maximum confirmation attempts exceeded. Access denied.\n";
     return 1;
 }
